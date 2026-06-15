@@ -262,6 +262,7 @@ export class PageUtil {
     await valueLocator.scrollIntoViewIfNeeded();
     await valueLocator.focus();
     await valueLocator.press('Enter');
+    await valueLocator.press('Enter');
   }
 
 }

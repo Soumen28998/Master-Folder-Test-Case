@@ -46,14 +46,18 @@ Feature: Create Suppliers in Orkla Operations
       | MainContactWorker       | <ContactWorker> |
 
     #And I expand the Purchase order defaults tab
+    And I fill in the Tax Exempt Number field with:
+      | Field                 | Value             |
+      | TaxExemptNumber       | <TaxExemptNumber> |
+      | CountryRegionId_input | <Country>         |
     When I save the supplier record
     Then the supplier is created successfully
-    #Then a new supplier ID is generated automatically
+    Then a new supplier ID is generated automatically
 
 
     Examples:
-      | VendorName  | VendorGroup | TaxGroup | Country | ZipCode | Street            | City       | ContactName | Email                    | Currency | ContactWorker | PurchasePool | PaymentTerm | DeliveryTerm | SupplierType |
-      | OV1EUSUP001 | 100         | UK_VEU   | DEU     | CH-5621 | Nougat Expressway | Leominster | Harry Bo    | RichardBagwell@ovgrp.com | EUR      | Miriam Menga  | PO Conf      | Net60       | FCA          | EU           |
-#  | OV1UKSUP001  | 100         | UK_VDOM  | GBR     | SW1A 1AA | Oxford Street     | London     | John Smith  | JohnSmith@ovgrp.com      | GBP      | Emma Wilson   | PO Rush      | Net30       | EXW          | UK           |
-# | OV1NORSUP001 | 100         | NO_VEU   | NOR     | 0150     | Oslo Avenue       | Oslo       | Anders Berg | AndersB@ovgrp.com        | NOK      | Knut Hansen   | PO Standard  | Net45       | CIF          | Nordic       |
-# | OV1SWESUP001 | 100         | SE_VEU   | SWE     | 10165    | Stockholm Road    | Stockholm  | Lars Soren  | LarsSoren@ovgrp.com      | SEK      | Britta Olsson | PO Conf      | Net60       | FOB          | Sweden       |
+      | VendorName  | VendorGroup | TaxGroup | Country | ZipCode | Street            | City       | ContactName | Email                    | Currency | ContactWorker | PurchasePool | PaymentTerm | DeliveryTerm | SupplierType | TaxExemptNumber |
+      | OV1EUSUP001 | 100         | UK_VEU   | DEU     | CH-5621 | Nougat Expressway | Leominster | Harry Bo    | RichardBagwell@ovgrp.com | EUR      | Miriam Menga  | PO Conf      | Net60       | FCA          | EU           | EUSUP0075       |
+#  | OV1UKSUP001  | 100         | UK_VDOM  | GBR     | SW1A 1AA | Oxford Street     | London     | John Smith  | JohnSmith@ovgrp.com      | GBP      | Emma Wilson   | PO Rush      | Net30       | EXW          | UK           ||
+# | OV1NORSUP001 | 100         | NO_VEU   | NOR     | 0150     | Oslo Avenue       | Oslo       | Anders Berg | AndersB@ovgrp.com        | NOK      | Knut Hansen   | PO Standard  | Net45       | CIF          | Nordic       ||
+# | OV1SWESUP001 | 100         | SE_VEU   | SWE     | 10165    | Stockholm Road    | Stockholm  | Lars Soren  | LarsSoren@ovgrp.com      | SEK      | Britta Olsson | PO Conf      | Net60       | FOB          | Sweden       ||

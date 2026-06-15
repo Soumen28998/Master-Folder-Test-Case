@@ -61,8 +61,9 @@ Then<OrklaWorld>('I fill in the Addresses section with:', async function (dataTa
     waitForFastTabs: false
 
   });*/
-  await sp(this).fillZipCode(data['ZipCode_label']);
   await sp(this).selectCountryRegion(data['CountryRegionId_input']);
+  await sp(this).fillZipCode(data['ZipCode_label']);
+
   await sp(this).fillAddressDescription(data['Description_label']);
   //await sp(this).selectAddressRole(data['Roles_label']);
 
@@ -142,10 +143,30 @@ Then<OrklaWorld>('I add VAT Number with:', async function (dataTable: DataTable)
   await sp(this).fillVatFormNumber(data['TaxVATNumTable_VATNum']);
 });
 
+When<OrklaWorld>('I fill in the Tax Exempt Number field with:', async function (dataTable: DataTable) {
+  const data = dataTable.rowsHash();
+  Logger.info(`Filling Tax Exempt Number: ${data['TaxExemptNumber']}`);
+  await sp(this).fillTaxExemptNumber(data['TaxExemptNumber'], data['CountryRegionId_input']);
+});
+
+Then<OrklaWorld>('I add VAT Number with:', async function (dataTable: DataTable) {
+  const data = dataTable.rowsHash();
+  Logger.info(`Adding VAT number for country: ${data['TaxVATNumTable_CountryRegionId']}`);
+
+  await sp(this).clickVatTableNew();
+  await sp(this).selectVatTableCountry(data['TaxVATNumTable_CountryRegionId']);
+  await sp(this).fillVatTableNumber(data['TaxVATNumTable_VATNum']);
+  await sp(this).closeVatTable();
+  await sp(this).fillVatFormNumber(data['TaxVATNumTable_VATNum']);
+});
+
 When<OrklaWorld>('I save the supplier record', async function () {
   await sp(this).clickSave();
   Logger.info('Supplier record save triggered');
 
+});
+Then<OrklaWorld>('I expand the Purchase order defaults tab', async function () {
+  await sp(this).expandPurchaseOrderDefaultsTab();
 });
 
 
