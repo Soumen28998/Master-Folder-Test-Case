@@ -240,7 +240,21 @@ export class SupplierPage {
     get addressCountryRegionIDDropdown(): Locator {
         return PageUtil.getFirstMatchingLocator(this.page, ['input[value="DEU"]']);
     }
-
+    get taxExemptNumberdropdown(): Locator {
+        return PageUtil.getFirstMatchingLocator(this.page, [...this.SELECTORS.TAX_EXEMPT_NUMBER_DROPDOWN_BUTTON]);
+    }
+    get taxExemptNewButton(): Locator {
+        return PageUtil.getFirstMatchingLocator(this.page, ['//*[@id="TaxVATNumTable_3_SystemDefinedNewButton"]']);
+    }
+    get taxExemptCountryInput(): Locator {
+        return PageUtil.getFirstMatchingLocator(this.page, ['//input[@aria-label="Country/region"]']);
+    }
+    get taxExemptNumberInput(): Locator {
+        return PageUtil.getFirstMatchingLocator(this.page, ['//input[@aria-label="Tax exempt number"]']);
+    }
+    get taxExemptNumberMainInput(): Locator {
+        return PageUtil.getFirstMatchingLocator(this.page, ['//input[@name="SalesTax_VATNum"]']);
+    }
 
     // ─── Navigation ───────────────────────────────────────────────────────────
 
@@ -340,13 +354,30 @@ export class SupplierPage {
     }
 
     async selectCountryRegion(country: string): Promise<void> {
-
-        //await PageUtil.clickElement(this.addressCountryRegionIDDropdown, 'Country Region input');
-        //await PageUtil.fillInputAfterDeletingPriorValue(this.countryRegionInput, country, 'Country Region');
         const ValueLocator = PageUtil.getFirstMatchingLocator(this.page, [`//input[@value="${country}"]`]);
         await PageUtil.lookupSelectWithIcon(this.countryRegionInput, ValueLocator, country, 0);
+        await PageUtil.waitForD365Loading(this.waitForD365Loading);
+        await this.page.keyboard.press('Enter');
 
-
+    }
+    async fillTaxExemptNumber(taxExemptNumber: string, country: string): Promise<void> {
+        await PageUtil.rightClickAndSelectOption(this.taxExemptNumberdropdown, 'View details', 'VAT Number Lookup');
+        await PageUtil.waitForD365Loading(this.waitForD365Loading);
+        //await PageUtil.clickElement(this.newButton, 'Tax Exempt New button');
+        await this.page.keyboard.press('Alt+N');
+        await PageUtil.waitForD365Loading(this.waitForD365Loading);
+        await PageUtil.fillAndPressKey(this.taxExemptCountryInput, country, 'Enter', 'Tax Exempt Country');
+        await PageUtil.fillInput(this.taxExemptNumberInput, taxExemptNumber, 'Tax Exempt Number');
+        await PageUtil.waitForD365Loading(this.waitForD365Loading);
+        await this.page.keyboard.press('Alt+S');
+        await PageUtil.waitForD365Loading(this.waitForD365Loading);
+        await this.page.keyboard.press('Escape');
+        await PageUtil.waitForD365Loading(this.waitForD365Loading);
+        await PageUtil.waitForElement(this.taxExemptNumberMainInput, {
+            state: 'visible',
+            timeout: ENV.PAGE_LOAD_TIMEOUT,
+        });
+        await PageUtil.fillInput(this.taxExemptNumberMainInput, taxExemptNumber, 'Tax Exempt Number on Main Form');
 
     }
 
