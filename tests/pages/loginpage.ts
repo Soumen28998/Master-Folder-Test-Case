@@ -16,7 +16,7 @@ export class LoginPage {
     NEXT_BUTTON: ['input[type="submit"]', 'button:has-text("Next")', '#idSIButton9'],
     SIGN_IN_BUTTON: ['input[type="submit"]', 'button:has-text("Sign in")', 'button:has-text("Sign In")', '#idSIButton9'],
     CALLING_MFA_OPTION: ['//div[contains(text(),"Call")]'],
-    ALREADY_SIGNED_IN_USER_ID: ['//div[contains(text(),"ext_chitis@orkla.biz")]']
+    ALREADY_SIGNED_IN_USER_ID: ['//div[contains(text(),"aridas@orkla.biz")]']
 
   } as const;
 
@@ -58,6 +58,7 @@ export class LoginPage {
 
   async goto(): Promise<void> {
     await PageUtil.navigateTo(this.page, ENV.SUPPLIER_LIST_URL);
+   // await this.page.pause();
   }
 
   async pressEnterKey(): Promise<void> {

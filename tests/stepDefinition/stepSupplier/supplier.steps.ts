@@ -15,6 +15,7 @@ Given<OrklaWorld>('I navigate to the Orkla UAT2 supplier management page', async
   await sp(this).navigateToSupplierList();
 });
 
+/*
 Given<OrklaWorld>('the page loads completely', async function () {
   Logger.step('Waiting for page to fully load via XRM_Client_API_Dynamic');
 
@@ -25,7 +26,7 @@ Given<OrklaWorld>('the page loads completely', async function () {
   });
   Logger.success('Page fully loaded');
 });
-
+*/
 
 When<OrklaWorld>('I click the New button to create a new supplier', async function () {
   await sp(this).clickNew();

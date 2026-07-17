@@ -255,6 +255,7 @@ export class DynamicsUtil {
    *  - the current URL
    *  - a one-liner DevTools command to discover the real selectors
    */
+  
   static async waitForPageLoad(
     page: Page,
     options: DynamicsLoadOptions = {},

@@ -21,7 +21,13 @@ export const ENV = {
   VIDEO: getOptionalEnvVar('VIDEO', 'false') === 'true',
   VIDEO_DIR: getOptionalEnvVar('VIDEO_DIR', 'reports/videos'),
   SUPPLIER_LIST_URL: getRequiredEnvVar('SUPPLIER_LIST_URL'),
-
+  PURCHASE_ORDER_URL_DOMAIN: getRequiredEnvVar('PURCHASE_ORDER_URL_DOMAIN'),
+  PRODUCT_URL: getRequiredEnvVar('PRODUCT_URL'),
+  DASHBOARD_URL:getRequiredEnvVar('DASHBOARD_URL'),
+  SBL_URL:getRequiredEnvVar('SBL_URL'),
+  USMF_URL:getRequiredEnvVar('USMF_URL'),
+  MASTER_URL:getRequiredEnvVar('MASTER_URL'),
+  
   // Optional with sensible defaults
   HEADLESS: getOptionalEnvVar('HEADLESS', 'true') === 'true',
   DEFAULT_TIMEOUT_MS: parseInt(getOptionalEnvVar('DEFAULT_TIMEOUT_MS', '120000'), 10),

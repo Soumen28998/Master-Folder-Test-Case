@@ -15,6 +15,22 @@ import { Logger } from '../utils/logger.util';
  * scenario (e.g. auto-generated supplier ID → later assertion step).
  */
 export class OrklaWorld extends World {
+  salesOrderPage: import("../pages/salesorderpage").SalesOrderPage | undefined;
+  testData(testData: any) {
+      throw new Error('Method not implemented.');
+  }
+  navigateToIntercompanyList() {
+    throw new Error('Method not implemented.');
+  }
+  clickInvoice() {
+    throw new Error('Method not implemented.');
+  }
+  clickOk() {
+    throw new Error('Method not implemented.');
+  }
+  clickSystemDefinedSaveButton() {
+    throw new Error('Method not implemented.');
+  }
   browser!: Browser;
   context!: BrowserContext;
   page!: Page;
@@ -36,6 +52,11 @@ export class OrklaWorld extends World {
       ? ENV.AUTH_FILE_PATH
       : undefined;
 
+    console.log('================================');
+    console.log('AUTH FILE:', ENV.AUTH_FILE_PATH);
+    console.log('AUTH EXISTS:', !!storageState);
+    console.log('================================');
+
     if (storageState) {
       Logger.info(`Reusing auth session: ${storageState}`);
     } else {
@@ -54,6 +75,8 @@ export class OrklaWorld extends World {
     this.context.setDefaultNavigationTimeout(ENV.PAGE_LOAD_TIMEOUT);
 
     this.page = await BrowserUtil.createPage(this.context);
+
+    console.log('PAGE CREATED');
   }
 
   async closeBrowser(): Promise<void> {
