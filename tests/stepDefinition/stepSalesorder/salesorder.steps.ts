@@ -28,6 +28,9 @@ When('I fill in the Create sales order section with:', async function (dataTable
     await salesOrderPage.fillCustomerAccount(data['Customer account']);
     await salesOrderPage.clickGeneralTab();
     await salesOrderPage.fillWarehouse(data['Warehouse']);
+    await salesOrderPage.filldeliveryDateControlsInput(data['Delivery date control']);
+    await salesOrderPage.filldeliveryModeInput(data['Mode of delivery']);
+    await salesOrderPage.filldeliveryTermsInput(data['Delivery terms']);
     await salesOrderPage.fillCustomerRequisition(data['Customer requisition']);
     await salesOrderPage.fillCustomerReference(data['Customer reference']);
     await salesOrderPage.fillSalesTaker(data['Sales taker']);
@@ -55,27 +58,28 @@ Then('Save Sales Order', async function () {
     await salesOrderPage.clickSave();
 });
 
-Then('Click on Intercompany sales order under manage section', async function(){
+Then('Click on Intercompany sales order under manage section', async function () {
     await salesOrderPage.clickIntercompanySalesOrder();
 });
 
-Then('Click Heade and copy SNL_SO', async function(){
+Then('Click Heade and copy SNL_SO', async function () {
     await salesOrderPage.copySalesOrder();
 });
 
-Then('Click Line and select Confirmed ship date', async function(){
+Then('Click Line and select Confirmed ship date', async function () {
     await salesOrderPage.clickConfirmedShipDate();
+    await salesOrderPage.updateConfirmedShipDateIfPopupAppears();
 });
 
-Then('Click on cancel', async function(){
-await salesOrderPage.clickCancelIfVisible();
+Then('Click on cancel', async function () {
+    await salesOrderPage.clickCancelIfVisible();
 });
 
-Then('Click on Confirm sales order', async function(){
-await salesOrderPage.clickConfirmSalesOrder();
+Then('Click on Confirm sales order', async function () {
+    await salesOrderPage.clickConfirmSalesOrder();
 });
 
-Then('Click ok', async function(){
- await salesOrderPage.clickConfirmSalesOrderOK();
- await salesOrderPage.clickPostingConfirmationOK();
+Then('Click ok', async function () {
+    await salesOrderPage.clickConfirmSalesOrderOK();
+    await salesOrderPage.clickPostingConfirmationOK();
 });

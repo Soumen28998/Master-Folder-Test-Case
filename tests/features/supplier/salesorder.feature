@@ -41,6 +41,9 @@ Feature: Create a Sales Order for a Customer
             | Field                | Value                  |
             | Customer account     | <Customer account>     |
             | Warehouse            | <Warehouse>            |
+            |Delivery date control|<Delivery date control>|
+            |Mode of delivery|<Mode of delivery>|
+            |Delivery terms|<Delivery terms>|
             | Customer requisition | <Customer requisition> |
             | Customer reference   | <Customer reference>   |
             | Sales taker          | <Sales taker>          |
@@ -62,7 +65,7 @@ Feature: Create a Sales Order for a Customer
         And Click ok
         
         Examples:
-            | Customer account | Warehouse | Customer requisition | Customer reference | Sales taker | Delivery type   | Description | Generation type | Minimum quantity | Value | Item number  |
-            | 100732                  | SBLADM01  | PO1234               | PO1234             | Cust.Serv   | Direct delivery | Test        | Number of days  | 1                | 100   | 022112502000 |
+            | Customer account | Warehouse| Delivery date control |Mode of delivery|Delivery terms| Customer requisition | Customer reference | Sales taker | Delivery type   | Description | Generation type | Minimum quantity | Value | Item number  |
+            | 100732                  | SBLADM01  |                      |                |               | PO1234                      | PO1234                    | Cust.Serv   | Direct delivery | Test        | Number of days  | 1                | 100   | 022112502000 |
 
 
