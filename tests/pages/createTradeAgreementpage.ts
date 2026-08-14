@@ -265,6 +265,7 @@ export class createTradeAgreement {
         await this.page.waitForLoadState("domcontentloaded");
     }
 
+
     async openMenu(module: string, parent: string, menu: string): Promise<void> {
         await this.expandTreeItem(module);
         await this.expandTreeItem(parent);
